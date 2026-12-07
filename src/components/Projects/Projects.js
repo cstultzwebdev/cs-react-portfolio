@@ -81,11 +81,16 @@ const Featured = ({ project }) => {
   );
 };
 
+// The featured card sits between two sections so it can span the full page width;
+// Section caps its content at 1040px and clips anything wider.
 const Projects = () => (
+  <>
   <Section nopadding id='projects'>
     <SectionDivider />
     <SectionTitle main>Projects </SectionTitle>
-    {featuredProject && <Featured project={featuredProject} />}
+  </Section>
+  {featuredProject && <Featured project={featuredProject} />}
+  <Section nopadding>
     <GridContainer>
       {projects.map(
         ({ title, description, image, tags, source, visit, id }) => (
@@ -123,6 +128,7 @@ const Projects = () => (
       )}
     </GridContainer>
   </Section>
+  </>
 );
 
 export default Projects;

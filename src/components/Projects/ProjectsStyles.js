@@ -137,15 +137,16 @@ export const Tag = styled.li`
    other cards, with the site's teal → purple gradient as a border so
    it reads as the lead project. */
 export const FeaturedWrapper = styled.div`
-  padding: 3rem 3rem 0;
-  @media ${(props) => props.theme.breakpoints.sm} {
-    padding: 2rem 2rem 0;
-  }
+  /* Full page width: break out of the centered layout container. */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 3rem clamp(1.6rem, 4vw, 6.4rem) 0;
 `;
 
 export const FeaturedCard = styled.article`
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(36rem, 1fr);
+  min-height: clamp(44rem, 34vw, 72rem);
   border-radius: 12px;
   border: 2px solid transparent;
   background:
@@ -155,11 +156,13 @@ export const FeaturedCard = styled.article`
   overflow: hidden;
   @media ${(props) => props.theme.breakpoints.lg} {
     grid-template-columns: 1fr;
+    min-height: 0;
   }
 `;
 
 export const FeaturedImgLink = styled.a`
   display: block;
+  position: relative;
   min-height: 100%;
   &:focus-visible {
     outline: 3px solid #13adc7;
@@ -169,13 +172,16 @@ export const FeaturedImgLink = styled.a`
 
 export const FeaturedImg = styled.img`
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 320px;
   object-fit: cover;
+  /* The title sits on the left of the graphic, so crop from the right. */
   object-position: left center;
   @media ${(props) => props.theme.breakpoints.lg} {
-    min-height: 0;
+    position: static;
+    height: auto;
     aspect-ratio: 16 / 10;
   }
 `;
@@ -183,8 +189,10 @@ export const FeaturedImg = styled.img`
 export const FeaturedBody = styled.div`
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 1.6rem;
-  padding: 3.2rem;
+  padding: clamp(2.4rem, 3vw, 4.8rem);
+  max-width: 72rem;
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 2.4rem;
   }
@@ -221,12 +229,11 @@ export const HighlightList = styled.ul`
   flex-direction: column;
   gap: 0.8rem;
   padding-left: 2rem;
-  list-style: disc outside; /* the global reset strips list markers */
   color: #e4e6e7;
   font-size: 1.5rem;
   line-height: 2.2rem;
   li {
-    display: list-item;
+    list-style: disc outside;
   }
   li::marker {
     color: #13adc7;

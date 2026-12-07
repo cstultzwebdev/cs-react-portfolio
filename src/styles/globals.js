@@ -15,6 +15,8 @@ const GlobalStyles = createGlobalStyle`
 
   }
   body {
+    /* The full-width featured project uses 100vw, which includes the scrollbar. */
+    overflow-x: clip;
     font-family: ${(props) => props.theme.fonts.main};
     font-size: 1.6rem;
     background: ${(props) => props.theme.colors.background1};

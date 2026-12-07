@@ -11,7 +11,7 @@ export const featuredProject = {
   ],
   image: '/images/atlas-ds.jpg',
   imageAlt:
-    'Atlas Design System cover screen: the title and the Figma to Storybook pipeline over an indigo swirl, beside a photo of the Farnese Atlas statue',
+    'Atlas Design System: the title and the Figma variables to Storybook pipeline over an indigo swirl, beside the Farnese Atlas statue',
   // The cover screenshot includes a CC BY-SA photo, so its credit stays visible on the card.
   credit: {
     text: 'Cover photo: Farnese Atlas, Museo Archeologico Nazionale, Naples. Photo: Lalupa',
