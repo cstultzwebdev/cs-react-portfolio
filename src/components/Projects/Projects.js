@@ -40,7 +40,13 @@ const Featured = ({ project }) => {
   return (
     <FeaturedWrapper>
       <FeaturedCard aria-labelledby='featured-title'>
-        <FeaturedImgLink href={live.href} target='_blank' rel='noopener noreferrer' tabIndex={-1}>
+        <FeaturedImgLink
+          href={live.href}
+          target='_blank'
+          rel='noopener noreferrer'
+          tabIndex={-1}
+          style={{ '--featured-img': `url(${image})` }}
+        >
           <FeaturedImg src={image} alt={imageAlt} />
         </FeaturedImgLink>
         <FeaturedBody>

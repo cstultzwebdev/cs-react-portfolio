@@ -145,8 +145,7 @@ export const FeaturedWrapper = styled.div`
 
 export const FeaturedCard = styled.article`
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(36rem, 1fr);
-  min-height: clamp(44rem, 34vw, 72rem);
+  grid-template-columns: minmax(0, 1.6fr) minmax(36rem, 1fr);
   border-radius: 12px;
   border: 2px solid transparent;
   background:
@@ -154,16 +153,27 @@ export const FeaturedCard = styled.article`
     linear-gradient(135deg, #13adc7 0%, #945dd6 100%) border-box;
   box-shadow: 3px 3px 20px rgba(80, 78, 78, 0.5);
   overflow: hidden;
-  @media ${(props) => props.theme.breakpoints.lg} {
+  /* Stack below 1280px so the image never gets squeezed into a narrow column. */
+  @media ${(props) => props.theme.breakpoints.xl} {
     grid-template-columns: 1fr;
-    min-height: 0;
   }
 `;
 
 export const FeaturedImgLink = styled.a`
-  display: block;
+  /* The graphic keeps its 16:10 shape (never cropped) and sits centered.
+     Any extra height is filled by a blurred copy of the same image. */
   position: relative;
-  min-height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #070a19;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    background: var(--featured-img) center / cover no-repeat;
+    filter: blur(32px) brightness(0.55);
+  }
   &:focus-visible {
     outline: 3px solid #13adc7;
     outline-offset: -3px;
@@ -171,18 +181,18 @@ export const FeaturedImgLink = styled.a`
 `;
 
 export const FeaturedImg = styled.img`
+  position: relative;
   display: block;
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  /* The title sits on the left of the graphic, so crop from the right. */
-  object-position: left center;
-  @media ${(props) => props.theme.breakpoints.lg} {
-    position: static;
-    height: auto;
-    aspect-ratio: 16 / 10;
+  object-position: center;
+  /* Fade the top and bottom edges into the blurred fill behind it. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  @media ${(props) => props.theme.breakpoints.xl} {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 `;
 
