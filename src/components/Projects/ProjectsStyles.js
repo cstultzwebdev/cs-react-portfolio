@@ -131,3 +131,139 @@ export const Tag = styled.li`
   color: #d8bfbf;
   font-size: 1.5rem;
 `;
+
+/* ── Featured project ─────────────────────────────────────────────
+   One wide card above the grid. Same dark surface and shadow as the
+   other cards, with the site's teal → purple gradient as a border so
+   it reads as the lead project. */
+export const FeaturedWrapper = styled.div`
+  padding: 3rem 3rem 0;
+  @media ${(props) => props.theme.breakpoints.sm} {
+    padding: 2rem 2rem 0;
+  }
+`;
+
+export const FeaturedCard = styled.article`
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(${(props) => props.theme.colors.background1}, ${(props) => props.theme.colors.background1}) padding-box,
+    linear-gradient(135deg, #13adc7 0%, #945dd6 100%) border-box;
+  box-shadow: 3px 3px 20px rgba(80, 78, 78, 0.5);
+  overflow: hidden;
+  @media ${(props) => props.theme.breakpoints.lg} {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const FeaturedImgLink = styled.a`
+  display: block;
+  min-height: 100%;
+  &:focus-visible {
+    outline: 3px solid #13adc7;
+    outline-offset: -3px;
+  }
+`;
+
+export const FeaturedImg = styled.img`
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  object-position: left center;
+  @media ${(props) => props.theme.breakpoints.lg} {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+`;
+
+export const FeaturedBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 3.2rem;
+  @media ${(props) => props.theme.breakpoints.sm} {
+    padding: 2.4rem;
+  }
+`;
+
+export const FeaturedLabel = styled.p`
+  align-self: flex-start;
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #13adc7 0%, #945dd6 100%);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+`;
+
+export const FeaturedTitle = styled.h3`
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #9cc9e3;
+  font-size: 3.2rem;
+  line-height: 1.2;
+`;
+
+export const FeaturedText = styled.p`
+  color: #e4e6e7;
+  font-size: 1.6rem;
+  line-height: 2.6rem;
+`;
+
+export const HighlightList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-left: 2rem;
+  color: #e4e6e7;
+  font-size: 1.5rem;
+  line-height: 2.2rem;
+  li::marker {
+    color: #13adc7;
+  }
+`;
+
+export const FeaturedTags = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.6rem;
+  list-style: none;
+  padding: 0;
+`;
+
+export const FeaturedLinks = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: auto;
+  padding-top: 0.8rem;
+`;
+
+export const PrimaryLink = styled.a`
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 600;
+  padding: 1rem 1.6rem;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #13adc7 0%, #945dd6 100%);
+  transition: filter 0.3s;
+  &:hover {
+    filter: brightness(1.15);
+  }
+`;
+
+export const FeaturedCredit = styled.p`
+  color: #a0a8b3;
+  font-size: 1.2rem;
+  line-height: 1.8rem;
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+`;

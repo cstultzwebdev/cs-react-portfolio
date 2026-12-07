@@ -1,3 +1,32 @@
+// Shown above the project grid as a wide card. Keep it to one project.
+export const featuredProject = {
+  title: 'Atlas Design System',
+  label: 'Featured project',
+  description:
+    'A token-driven design system and the app built on it. Figma variables, Tailwind v4, React components and Storybook all generate from one set of tokens, and an AI-assisted workflow is fenced in by type checks, lint, accessibility tests and a contrast gate, so speed doesn\u2019t cost quality.',
+  highlights: [
+    'One source of truth: 43 semantic color roles in light and dark, synced from Figma variables to code',
+    'A contrast gate checks 58 color pairs on every token change, and a failing pair blocks the build',
+    'Every component documented in Storybook, with interaction and accessibility tests',
+  ],
+  image: '/images/atlas-ds.jpg',
+  imageAlt:
+    'Atlas Design System cover screen: the title and the Figma to Storybook pipeline over an indigo swirl, beside a photo of the Farnese Atlas statue',
+  // The cover screenshot includes a CC BY-SA photo, so its credit stays visible on the card.
+  credit: {
+    text: 'Cover photo: Farnese Atlas, Museo Archeologico Nazionale, Naples. Photo: Lalupa',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  tags: ['Figma', 'Design tokens', 'Tailwind v4', 'React 19', 'TypeScript', 'Base UI', 'Storybook', 'Claude'],
+  links: [
+    { label: 'Read the Case Study', href: 'https://atlas-ds.netlify.app/case-study', primary: true },
+    { label: 'View Site', href: 'https://atlas-ds.netlify.app/' },
+    { label: 'Storybook', href: 'https://atlas-ds.netlify.app/storybook/' },
+    { label: 'View Repo', href: 'https://github.com/cstultzwebdev/Atlas-DS' },
+  ],
+};
+
 export const projects = [
   {
     title: 'Fretboard Atlas',
