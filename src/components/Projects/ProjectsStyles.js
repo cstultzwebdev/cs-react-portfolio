@@ -221,9 +221,13 @@ export const HighlightList = styled.ul`
   flex-direction: column;
   gap: 0.8rem;
   padding-left: 2rem;
+  list-style: disc outside; /* the global reset strips list markers */
   color: #e4e6e7;
   font-size: 1.5rem;
   line-height: 2.2rem;
+  li {
+    display: list-item;
+  }
   li::marker {
     color: #13adc7;
   }
